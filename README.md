@@ -10,6 +10,8 @@ terdiri atas tiga materi berurutan, satu halaman latihan soal TKA, dan satu hala
 | 3 | **`index.html`** | Contoh Kontekstual ke Nilai Optimum: tab **Belajar**, **Latihan Mandiri**, tombol **💬 Kritik & Saran** | tidak ada |
 | 4 | **`tka.html`** | Latihan soal bergaya TKA (pilihan ganda, pilih semua yang benar, Benar/Salah), mode Latihan dan Simulasi berwaktu | tidak ada (dinilai di peramban) |
 | – | **`kuis.html`** | Kuis Nilai Optimum saja | Kuis (server kuis optimum) |
+| – | **`kuis-progres.html`** | Kuis-progres Misi Nilai Optimum: misi bertahap dengan petunjuk berjenjang | Progres ke Google Sheet |
+| – | **`kuis-progres-balik.html`** | Kuis-progres Materi 2: Misi Menyusun Pertidaksamaan dari DP | Progres ke Google Sheet (Sheet sendiri) |
 
 Keempat halaman memiliki **menu urutan materi** yang sama di kepala halaman
 (1 Daerah Penyelesaian · 2 Menyusun dari DP · 3 Nilai Optimum · 4 Latihan TKA); halaman yang sedang dibuka ditandai biru.
@@ -17,6 +19,26 @@ Keempat halaman memiliki **menu urutan materi** yang sama di kepala halaman
 Bila latihan/kuis berskor sedang berjalan atau skor belum terkirim, siswa diminta konfirmasi sebelum pindah halaman lewat menu.
 
 Halaman materi tidak menautkan ke `kuis.html`, jadi guru membagikan tautan kuis sendiri saat kuis dimulai.
+
+### Kuis-progres Materi 2 (`kuis-progres-balik.html`)
+
+Kuis Materi 2 (Menyusun dari DP) dalam format kuis-progres, memakai mesin yang sama dengan `kuis-progres.html`:
+identitas siswa di awal, peta misi, petunjuk berjenjang, status Mandiri / Dengan koreksi / Dengan petunjuk / Dibantu,
+alasan misi, rekap, Mode TV, dan Mode kelas. Isinya mengikuti langkah kuis di `balik-ptldv.html`.
+
+| Misi | Langkah | Isi |
+|---|---|---|
+| 0 Bekal | prasyarat | substitusi, membandingkan bilangan, bentuk ax + by = c, jenis garis |
+| 1 Pembaca titik | TENTUKAN dua titik | titik pada garis, titik potong sumbu |
+| 2 Penyusun persamaan | BUAT persamaan | titik potong sumbu, rumus dua titik, garis melalui O, garis mendatar/tegak |
+| 3 Penjaga tepi | jenis garis | penuh atau putus-putus dan artinya |
+| 4 Penguji titik | UJI titik | memilih titik uji, substitusi, DP yang tidak memuat O, garis melalui O |
+| 5 Penulis sistem | TULIS sistem | sistem lengkap, memilih sistem, makna dalam konteks |
+| Akhir | semua langkah | grafik baru dengan satu garis putus-putus |
+
+- Cerita Misi 1 sampai 5 adalah muatan motor viar Pak Baso (Contoh kontekstual D). Ada 3 paket angka (A, B, C) yang dipilih acak per perangkat; guru bisa membuka paket tertentu dengan `?paket=B`.
+- Alamat server ada di `const KIRIM` di dalam berkas. Sengaja dikosongkan: pakai **Apps Script dan Google Sheet terpisah** dari `kuis-progres.html`, karena baris siswa dicatat per kelas dan no. absen sehingga kedua kuis akan saling menimpa bila memakai alamat yang sama. Kiriman memakai `media: 'misi-menyusun-dp'`.
+- Progres tersimpan di browser dengan kunci `misi-menyusun-dp-v1`, terpisah dari Misi Nilai Optimum.
 
 ## Isi folder
 
